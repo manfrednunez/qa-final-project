@@ -151,6 +151,12 @@ vite.config.ts.timestamp-*
 # Turbo Repo (https://turborepo.dev/)
 .turbo
 
+.env
+playwright-report/
+test-results/
+reports/*.xml
+playwright/.cache/
+
 # Nx (https://nx.dev/)
 .nx/cache
 .nx/workspace-data
