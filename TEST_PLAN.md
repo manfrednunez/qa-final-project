@@ -41,37 +41,39 @@ Diseñar, estructurar y ejecutar una suite automatizada de pruebas funcionales d
 
 ### 5.1. Inventario de Endpoints Verificados (API)
 
-| Aplicación | Método | Endpoint                | Descripción                       |
-| :--------- | :----- | :---------------------- | :-------------------------------- |
-| TestYard   | GET    | `/api/users`            | Consultar listado de usuarios     |
-| TestYard   | POST   | `/api/users`            | Crear un usuario                  |
-| TestYard   | GET    | `/api/users/{id}`       | Consultar un usuario por ID       |
-| TestYard   | PUT    | `/api/users/{id}`       | Actualizar datos de un usuario    |
-| TestYard   | DELETE | `/api/users/{id}`       | Eliminar un usuario               |
-| TestYard   | GET    | `/api/products`         | Consultar listado de productos    |
-| TestYard   | POST   | `/api/orders`           | Crear una orden                   |
-| Toolshop   | GET    | `/products`             | Consultar listado de productos    |
-| Toolshop   | GET    | `/products/{productId}` | Consultar detalle de un producto  |
-| Toolshop   | GET    | `/categories`           | Consultar categorías de productos |
-| Toolshop   | GET    | `/brands`               | Consultar marcas de productos     |
-| Toolshop   | POST   | `/users/login`          | Iniciar sesión                    |
-| Toolshop   | GET    | `/users`                | Consultar usuarios registrados    |
+| Aplicación | Método | Endpoint                | Descripción                             |
+| :--------- | :----- | :---------------------- | :-------------------------------------- |
+| TestYard   | GET    | `/api/users`            | Consultar listado de usuarios           |
+| TestYard   | POST   | `/api/users`            | Crear un usuario                        |
+| TestYard   | GET    | `/api/users/{id}`       | Consultar un usuario por ID             |
+| TestYard   | PUT    | `/api/users/{id}`       | Actualizar datos de un usuario          |
+| TestYard   | DELETE | `/api/users/{id}`       | Eliminar un usuario                     |
+| TestYard   | GET    | `/api/products`         | Consultar listado de productos          |
+| TestYard   | GET    | `/api/products/{id}`    | Consultar detalle de un producto por ID |
+| TestYard   | POST   | `/api/orders`           | Crear una orden                         |
+| TestYard   | GET    | `/api/orders/{id}`      | Consultar una orden creada por ID       |
+| Toolshop   | GET    | `/products`             | Consultar listado de productos          |
+| Toolshop   | GET    | `/products/{productId}` | Consultar detalle de un producto        |
+| Toolshop   | GET    | `/categories`           | Consultar categorías de productos       |
+| Toolshop   | GET    | `/brands`               | Consultar marcas de productos           |
+| Toolshop   | POST   | `/users/login`          | Iniciar sesión                          |
+| Toolshop   | GET    | `/users`                | Consultar usuarios registrados          |
 
 ### 5.2. Matriz Detallada de Casos de Prueba (35 pruebas)
 
 #### Suite Newman — API Testing (15 pruebas)
 
 **TestYard (8 pruebas — Header `X-Sandbox: {{sandbox_id}}`)**
-|     ID     |          Método y Ruta          |                       Escenario de Prueba                        |   Tipo   | Código Esperado |
-| :--------: | :-----------------------------: | :--------------------------------------------------------------: | :------: | :-------------: |
-| `NM-TY-01` |        `GET /api/users`         |        Listar todos los usuarios existentes en el sandbox        | Positivo |      `200`      |
-| `NM-TY-02` |        `POST /api/users`        |  Crear un nuevo usuario válido y guardar `user_id` en variable   | Positivo |      `201`      |
-| `NM-TY-03` |  `GET /api/users/{{user_id}}`   |   Consultar el usuario recién creado mediante su ID encadenado   | Positivo |      `200`      |
-| `NM-TY-04` |  `PUT /api/users/{{user_id}}`   |             Actualizar los datos del usuario creado              | Positivo |      `200`      |
-| `NM-TY-05` | `DELETE /api/users/{{user_id}}` |               Eliminar el usuario de prueba creado               | Positivo |  `200` / `204`  |
-| `NM-TY-06` |    `GET /api/users/99999999`    |             Consultar un usuario con ID inexistente              | Negativo |      `404`      |
-| `NM-TY-07` |        `POST /api/users`        |     Intentar crear usuario con payload incompleto o inválido     | Negativo |  `400` / `422`  |
-| `NM-TY-08` |      `POST /api/orders  `       | Crear una nueva orden válida en TestYard y verificar respuesta   | Positivo |      `201`      |
+|     ID     |       Método y Ruta        |                      Escenario de Prueba                       |   Tipo   | Código Esperado |
+| :--------: | :------------------------: | :------------------------------------------------------------: | :------: | :-------------: |
+| `NM-TY-01` |      `GET /api/users`      |       Listar todos los usuarios existentes en el sandbox       | Positivo |      `200`      |
+| `NM-TY-02` |     `POST /api/users`      | Crear un nuevo usuario válido y guardar `user_id` en variable  | Positivo |      `201`      |
+| `NM-TY-03` |  `GET /api/users/{{id}}`   |  Consultar el usuario recién creado mediante su ID encadenado  | Positivo |      `200`      |
+| `NM-TY-04` |  `PUT /api/users/{{id}}`   |            Actualizar los datos del usuario creado             | Positivo |      `200`      |
+| `NM-TY-05` | `DELETE /api/users/{{id}}` |              Eliminar el usuario de prueba creado              | Positivo |  `200` / `204`  |
+| `NM-TY-06` | `GET /api/users/99999999`  |            Consultar un usuario con ID inexistente             | Negativo |      `404`      |
+| `NM-TY-07` |     `POST /api/users`      |    Intentar crear usuario con payload incompleto o inválido    | Negativo |  `400` / `422`  |
+| `NM-TY-08` |    `POST /api/orders  `    | Crear una nueva orden válida en TestYard y verificar respuesta | Positivo |      `201`      |
 
 **Toolshop (7 pruebas)**
 |     ID     |         Método y Ruta         |                        Escenario de Prueba                         |      Tipo       |            Código Esperado             |
@@ -87,13 +89,13 @@ Diseñar, estructurar y ejecutar una suite automatizada de pruebas funcionales d
 #### Suite Playwright API — Pruebas de Contrato y CRUD (10 pruebas)
 
 **TestYard (5 pruebas)**
-|       ID       |               Método y Ruta               |                         Escenario de Prueba                         |   Tipo   | Código Esperado |
-| :------------: | :---------------------------------------: | :-----------------------------------------------------------------: | :------: | :-------------: |
-| `PW-API-TY-01` |            `GET /api/products`            |        Validar esquema y estructura del listado de productos        | Positivo |      `200`      |
-| `PW-API-TY-02` |           `POST /api/products`            | Crear producto con datos dinámicos y validar propiedades retornadas | Positivo |      `201`      |
-| `PW-API-TY-03` | `POST /api/users` + `GET /api/users/{id}` |     Flujo encadenado de creación y lectura inmediata de usuario     | Positivo | `201` -> `200`  |
-| `PW-API-TY-04` |           `PUT /api/users/{id}`           |          Intentar actualizar un usuario con ID inexistente          | Negativo |      `404`      |
-| `PW-API-TY-05` |           `POST /api/products`            |  Enviar cuerpo vacío o tipos de datos inválidos al crear producto   | Negativo |  `400` / `422`  |
+|       ID       |               Método y Ruta               |                         Escenario de Prueba                          |   Tipo   |   Código Esperado    |
+| :------------: | :---------------------------------------: | :------------------------------------------------------------------: | :------: | :------------------: |
+| `PW-API-TY-01` |            `GET /api/products`            |        Validar esquema y estructura del listado de productos         | Positivo |        `200`         |
+| `PW-API-TY-02` |         `GET /api/products/{id}`          |         Consultar un producto existente obtenido del listado         | Positivo |        `200`         |
+| `PW-API-TY-03` | `POST /api/orders + GET /api/orders/{id}` |     Crear orden con datos dinámicos y consultar la orden creada      | Positivo | `201 (o 200) -> 200` |
+| `PW-API-TY-04` |           `PUT /api/users/{id}`           |          Intentar actualizar un usuario con ID inexistente           | Negativo |        `404`         |
+| `PW-API-TY-05` |            `POST /api/orders`             | Enviar cuerpo vacío o datos inválidos al crear orden (caso negativo) | Negativo |    `400` / `422`     |
 
 **Toolshop (5 pruebas)**
 |       ID       |        Método y Ruta        |                           Escenario de Prueba                            |   Tipo   | Código Esperado |

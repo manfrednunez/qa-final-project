@@ -4,8 +4,8 @@
   "description": "Proyecto final curso QA",
   "main": "index.js",
   "scripts": {
-    "test": "echo \"Error: no test specified\" && exit 1",
-    "type": "module"
+    "test:api": "newman run \"QA Automation API Tests.postman_collection.json\" -e \"QA Final Project.postman_environment.json\" --reporters cli,junit --reporter-junit-export reports/newman-results.xml",
+    "test:pw:api": "npx playwright test tests/api"
   },
   "repository": {
     "type": "git",
@@ -14,7 +14,7 @@
   "keywords": [],
   "author": "",
   "license": "ISC",
-  "type": "commonjs",
+  "type": "module",
   "bugs": {
     "url": "https://github.com/manfrednunez/qa-final-project/issues"
   },
