@@ -43,6 +43,7 @@ jobs:
       - name: Run Playwright Tests
         env:
           TESTYARD_SANDBOX_ID: ${{ vars.TESTYARD_SANDBOX_ID }}
+          BASE_URL_UI: ${{ vars.BASE_URL_UI }}
         run: npx playwright test
 
       - name: Upload test reports
