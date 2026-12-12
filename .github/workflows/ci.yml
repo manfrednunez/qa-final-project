@@ -1,0 +1,58 @@
+name: QA Automation CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+    branches: [main]
+
+jobs:
+  automation-tests:
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Setup Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+
+      - name: Install dependencies
+        run: npm ci
+
+      - name: Install Playwright browsers
+        run: npx playwright install --with-deps chromium
+
+      - name: Create reports folder
+        run: mkdir -p reports
+
+      - name: Run Newman API Tests
+        env:
+          TESTYARD_SANDBOX_ID: ${{ vars.TESTYARD_SANDBOX_ID }}
+        run: |
+          npx newman run \
+            "postman/collections/QA Automation API Tests.postman_collection.json" \
+            -e "postman/environments/QA Final Project.postman_environment.json" \
+            --env-var "sandbox_id=$TESTYARD_SANDBOX_ID" \
+            --reporters cli,junit \
+            --reporter-junit-export reports/newman-results.xml
+
+      - name: Run Playwright Tests
+        env:
+          TESTYARD_SANDBOX_ID: ${{ vars.TESTYARD_SANDBOX_ID }}
+        run: npx playwright test
+
+      - name: Upload test reports
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: qa-test-reports
+          path: |
+            reports/
+            playwright-report/
+            test-results/
+          if-no-files-found: ignore
+          retention-days: 7
