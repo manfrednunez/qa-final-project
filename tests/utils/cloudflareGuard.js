@@ -1,14 +1,15 @@
 import { test } from '@playwright/test';
 
 export async function skipIfCloudflareChallenge(page) {
-  const challengeHeading = page.getByRole('heading', {
-    name: /performing security verification/i,
-  });
+  const challengeIndicators = page
+    .locator('text=/performing security verification|just a moment|ray id|security service/i')
+    .first();
 
-  if (await challengeHeading.isVisible()) {
-    test.skip(
-      true,
-      'Entorno bloqueado por desafío de seguridad de Cloudflare en CI'
-    );
+  const isChallengeVisible = await challengeIndicators
+    .isVisible({ timeout: 5000 })
+    .catch(() => false);
+
+  if (isChallengeVisible) {
+    test.skip(true, 'Entorno bloqueado o en verificación por Cloudflare en CI');
   }
 }
