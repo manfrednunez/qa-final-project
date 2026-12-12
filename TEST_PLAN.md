@@ -108,23 +108,26 @@ Diseñar, estructurar y ejecutar una suite automatizada de pruebas funcionales d
 
 #### Suite Playwright UI — Pruebas End-to-End con POM (10 pruebas)
 
-**TestYard (5 pruebas)**
-| ID            | Flujo / Módulo UI               | Escenario de Prueba                                                                |   Tipo   |
-| :------------ | :------------------------------ | :--------------------------------------------------------------------------------- | :------: |
-| `PW-UI-TY-01` | Formularios de práctica         | Completar y enviar formulario con datos válidos verificando confirmación           | Positivo |
-| `PW-UI-TY-02` | Validación de campos            | Enviar formulario dejando campos obligatorios vacíos y validar alertas             | Negativo |
-| `PW-UI-TY-03` | Controles dinámicos / Dropdowns | Seleccionar opciones en listas desplegables y verificar estado reflejado           | Positivo |
-| `PW-UI-TY-04` | Carga dinámica / Esperas        | Interactuar con elementos asíncronos esperando su renderizado sin `waitForTimeout` | Positivo |
-| `PW-UI-TY-05` | Navegación / Consola práctica   | Verificar apertura y disponibilidad de las secciones de práctica                   | Positivo |
+#### Suite Playwright UI — TestYard (`tests/ui/testyard-ui.spec.js`)
 
-**Toolshop (5 pruebas)**
-| ID            | Flujo / Módulo UI         | Escenario de Prueba                                                            |   Tipo   |
-| :------------ | :------------------------ | :----------------------------------------------------------------------------- | :------: |
-| `PW-UI-TS-01` | Búsqueda de productos     | Buscar un producto existente desde la barra de búsqueda y validar resultados   | Positivo |
-| `PW-UI-TS-02` | Filtros combinados        | Filtrar catálogo por categoría y marca verificando actualización del listado   | Positivo |
-| `PW-UI-TS-03` | Detalle de producto       | Seleccionar un producto del catálogo y validar título, precio y descripción    | Positivo |
-| `PW-UI-TS-04` | Inicio de sesión válido   | Autenticarse en `/auth/login` con cuenta demo y verificar redirección a perfil | Positivo |
-| `PW-UI-TS-05` | Inicio de sesión inválido | Intentar iniciar sesión con credenciales erróneas y verificar mensaje de error | Negativo |
+| ID            | Flujo / Módulo UI        | Escenario de Prueba                                                                  |   Tipo   |
+| :------------ | :----------------------- | :----------------------------------------------------------------------------------- | :------: |
+| `PW-UI-TY-01` | Página principal         | Abrir página principal y verificar que la página sea visible                         | Positivo |
+| `PW-UI-TY-02` | Formulario               | Completar formulario y verificar que los datos queden ingresados correctamente       | Positivo |
+| `PW-UI-TY-03` | Validación de formulario | Enviar formulario vacío y verificar que aparezcan los mensajes de validación         | Negativo |
+| `PW-UI-TY-04` | Dropdown                 | Interactuar con dropdown y verificar que la opción quede seleccionada                | Positivo |
+| `PW-UI-TY-05` | Contenido dinámico       | Validar contenido dinámico y verificar que el elemento sea visible después de cargar | Positivo |
+
+#### Suite Playwright UI — Toolshop (`tests/ui/toolshop-ui.spec.js`)
+
+| ID            | Flujo / Módulo UI    | Escenario de Prueba                                                                  |   Tipo   |
+| :------------ | :------------------- | :----------------------------------------------------------------------------------- | :------: |
+| `PW-UI-TS-01` | Página principal     | Abrir página principal y verificar que el catálogo sea visible                       | Positivo |
+| `PW-UI-TS-02` | Búsqueda de producto | Buscar un producto y verificar los resultados correspondientes                       | Positivo |
+| `PW-UI-TS-03` | Filtro por categoría | Filtrar por categoría y verificar que se muestren los productos filtrados            | Positivo |
+| `PW-UI-TS-04` | Inicio de sesión     | Iniciar sesión correctamente y verificar el acceso exitoso                           | Positivo |
+| `PW-UI-TS-05` | Login inválido       | Intentar iniciar sesión con credenciales incorrectas y verificar el mensaje de error | Negativo |
+
 
 ## 6. Herramientas utilizadas
 

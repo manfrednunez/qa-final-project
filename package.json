@@ -5,7 +5,8 @@
   "main": "index.js",
   "scripts": {
     "test:api": "newman run \"QA Automation API Tests.postman_collection.json\" -e \"QA Final Project.postman_environment.json\" --reporters cli,junit --reporter-junit-export reports/newman-results.xml",
-    "test:pw:api": "npx playwright test tests/api"
+    "test:pw:api": "npx playwright test tests/api",
+    "test:pw:ui": "npx playwright test tests/ui"
   },
   "repository": {
     "type": "git",
