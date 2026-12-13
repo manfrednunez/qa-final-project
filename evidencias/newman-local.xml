@@ -1,0 +1,56 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<testsuites name="QA Automation API Tests" tests="15" time="7.062">
+  <testsuite name="TestYard API / NM-TY-01 - Listar usuarios" id="395d3379-4b1e-4d99-899d-15e8ecf91c05" timestamp="2026-12-13T18:28:12.881Z" tests="2" failures="0" errors="0" time="0.266">
+    <testcase name="Status code is 200" time="0.266" classname="TestYardApiNmTy01ListarUsuarios"/>
+    <testcase name="Response contains users list" time="0.266" classname="TestYardApiNmTy01ListarUsuarios"/>
+  </testsuite>
+  <testsuite name="TestYard API / NM-TY-02 - Crear usuario" id="fb8eb9f9-472f-4c63-a36e-014d72badcac" timestamp="2026-12-13T18:28:12.881Z" tests="1" failures="0" errors="0" time="0.145">
+    <testcase name="Status code is 201" time="0.145" classname="TestYardApiNmTy02CrearUsuario"/>
+  </testsuite>
+  <testsuite name="TestYard API / NM-TY-03 - Consultar usuario creado" id="a1280575-9b80-4a8e-b3af-b842284f0d5b" timestamp="2026-12-13T18:28:12.881Z" tests="2" failures="0" errors="0" time="0.139">
+    <testcase name="Status code is 200" time="0.139" classname="TestYardApiNmTy03ConsultarUsuarioCreado"/>
+    <testcase name="Returned user matches created ID" time="0.139" classname="TestYardApiNmTy03ConsultarUsuarioCreado"/>
+  </testsuite>
+  <testsuite name="TestYard API / NM-TY-04 - Actualizar usuario" id="096449f4-dbc2-4469-8772-f501b2c6f8af" timestamp="2026-12-13T18:28:12.881Z" tests="1" failures="0" errors="0" time="0.181">
+    <testcase name="Status code is 200" time="0.181" classname="TestYardApiNmTy04ActualizarUsuario"/>
+  </testsuite>
+  <testsuite name="TestYard API / NM-TY-05 - Eliminar usuario" id="5b2d8617-69e9-484b-abb4-5c39d3ff6863" timestamp="2026-12-13T18:28:12.881Z" tests="1" failures="0" errors="0" time="0.162">
+    <testcase name="Status code is 200 or 204" time="0.162" classname="TestYardApiNmTy05EliminarUsuario"/>
+  </testsuite>
+  <testsuite name="TestYard API / NM-TY-06 - Consultar usuario inexistente" id="a4dca698-fafc-4689-91fa-adee2dca164f" timestamp="2026-12-13T18:28:12.881Z" tests="1" failures="0" errors="0" time="0.151">
+    <testcase name="Status code is 404 Not Found" time="0.151" classname="TestYardApiNmTy06ConsultarUsuarioInexistente"/>
+  </testsuite>
+  <testsuite name="TestYard API / NM-TY-07 - Crear usuario con payload inválido" id="3e66f90f-96d3-412d-ba34-bf61c86c8311" timestamp="2026-12-13T18:28:12.881Z" tests="1" failures="0" errors="0" time="0.169">
+    <testcase name="Status code is 400 or 422" time="0.169" classname="TestYardApiNmTy07CrearUsuarioConPayloadInvalido"/>
+  </testsuite>
+  <testsuite name="TestYard API / NM-TY-08 - Crear orden" id="5ba31dcd-5961-4f97-82a8-f55e05b644d7" timestamp="2026-12-13T18:28:12.881Z" tests="2" failures="0" errors="0" time="0.171">
+    <testcase name="Status code is 201 or 200" time="0.171" classname="TestYardApiNmTy08CrearOrden"/>
+    <testcase name="Order response is returned as JSON" time="0.171" classname="TestYardApiNmTy08CrearOrden"/>
+  </testsuite>
+  <testsuite name="Toolshop API / NM-TS-01 - Listar productos" id="d2c380a9-53d6-4935-a100-f0158a1972ea" timestamp="2026-12-13T18:28:12.881Z" tests="2" failures="0" errors="0" time="0.525">
+    <testcase name="Status code is 200" time="0.525" classname="ToolshopApiNmTs01ListarProductos"/>
+    <testcase name="Products list is not empty" time="0.525" classname="ToolshopApiNmTs01ListarProductos"/>
+  </testsuite>
+  <testsuite name="Toolshop API / NM-TS-02 - Detalle de producto" id="9a827271-fde1-4e41-ba6a-c56feab4b7b4" timestamp="2026-12-13T18:28:12.881Z" tests="2" failures="0" errors="0" time="1.523">
+    <testcase name="Status code is 200" time="1.523" classname="ToolshopApiNmTs02DetalleDeProducto"/>
+    <testcase name="Product ID matches" time="1.523" classname="ToolshopApiNmTs02DetalleDeProducto"/>
+  </testsuite>
+  <testsuite name="Toolshop API / NM-TS-03 - Listar categorías" id="492eaddd-6f3e-4085-b448-87d736c4f89a" timestamp="2026-12-13T18:28:12.881Z" tests="2" failures="0" errors="0" time="0.477">
+    <testcase name="Status code is 200" time="0.477" classname="ToolshopApiNmTs03ListarCategorias"/>
+    <testcase name="Categories array returned" time="0.477" classname="ToolshopApiNmTs03ListarCategorias"/>
+  </testsuite>
+  <testsuite name="Toolshop API / NM-TS-04  - Listar marcas" id="04af47bf-c38b-4de2-be3b-299985155d5f" timestamp="2026-12-13T18:28:12.881Z" tests="2" failures="0" errors="0" time="0.499">
+    <testcase name="Status code is 200" time="0.499" classname="ToolshopApiNmTs04ListarMarcas"/>
+    <testcase name="Brands array returned" time="0.499" classname="ToolshopApiNmTs04ListarMarcas"/>
+  </testsuite>
+  <testsuite name="Toolshop API / NM-TS-05 - Login válido" id="0381acc9-c104-4169-ac68-cd733f38c89b" timestamp="2026-12-13T18:28:12.881Z" tests="2" failures="0" errors="0" time="0.576">
+    <testcase name="Status code is 200" time="0.576" classname="ToolshopApiNmTs05LoginValido"/>
+    <testcase name="Access token is returned" time="0.576" classname="ToolshopApiNmTs05LoginValido"/>
+  </testsuite>
+  <testsuite name="Toolshop API / NM-TS-06 - Consultar usuarios" id="5caabe40-b4ba-430d-98f8-3d3a9bf6b6dd" timestamp="2026-12-13T18:28:12.881Z" tests="1" failures="0" errors="0" time="0.497">
+    <testcase name="Status code is 200 (Admin) or 401/403 (Customer)" time="0.497" classname="ToolshopApiNmTs06ConsultarUsuarios"/>
+  </testsuite>
+  <testsuite name="Toolshop API / NM-TS-07 - Login inválido" id="6e8fdfaf-7c88-4e17-96c4-eb3820c26408" timestamp="2026-12-13T18:28:12.881Z" tests="1" failures="0" errors="0" time="1.581">
+    <testcase name="Status code is 401 Unauthorized" time="1.581" classname="ToolshopApiNmTs07LoginInvalido"/>
+  </testsuite>
+</testsuites>

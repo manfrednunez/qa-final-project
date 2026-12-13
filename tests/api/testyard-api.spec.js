@@ -47,7 +47,7 @@ test.describe('TestYard API - Matriz PW-API-TY', () => {
     const listRes = await request.get(`${BASE_URL}/api/products`, { headers });
     const listBody = await listRes.json();
     const products = Array.isArray(listBody) ? listBody : listBody.data ?? listBody.products;
-    const productId = products.find(product => product.stock > 0).id;
+    const productId = products[0].id;
 
     const stamp = Date.now();
     const orderRes = await request.post(`${BASE_URL}/api/orders`, {
