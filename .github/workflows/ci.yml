@@ -8,7 +8,7 @@ on:
 
 jobs:
   automation-tests:
-    runs-on: ubuntu-latest
+    runs-on: windows-latest
 
     steps:
       - name: Checkout repository
@@ -24,7 +24,7 @@ jobs:
         run: npm ci
 
       - name: Install Playwright browsers
-        run: npx playwright install --with-deps chromium
+        run: npx playwright install chromium
 
       - name: Create reports folder
         run: mkdir -p reports
@@ -39,6 +39,7 @@ jobs:
             --env-var "sandbox_id=$TESTYARD_SANDBOX_ID" \
             --reporters cli,junit \
             --reporter-junit-export reports/newman-results.xml
+        shell: bash
 
       - name: Run Playwright Tests
         env:
