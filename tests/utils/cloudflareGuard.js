@@ -1,15 +1,21 @@
 import { test } from '@playwright/test';
 
 export async function skipIfCloudflareChallenge(page) {
-  const challengeIndicators = page
-    .locator('text=/performing security verification|just a moment|ray id|security service/i')
-    .first();
+  await page.waitForLoadState('domcontentloaded').catch(() => {});
 
-  const isChallengeVisible = await challengeIndicators
-    .isVisible({ timeout: 5000 })
-    .catch(() => false);
+  const challengeHeading = page.getByRole('heading', {
+    name: /performing security verification|just a moment/i,
+  });
+  const challengeText = page.getByText(/verifies you are not a bot|ray id/i).first();
+  const challengeFrame = page.locator('iframe[src*="cloudflare"], iframe[title*="challenge" i]').first();
 
-  if (isChallengeVisible) {
-    test.skip(true, 'Entorno bloqueado o en verificación por Cloudflare en CI');
+  const isBlocked = await Promise.race([
+    challengeHeading.waitFor({ state: 'visible', timeout: 5000 }).then(() => true),
+    challengeText.waitFor({ state: 'visible', timeout: 5000 }).then(() => true),
+    challengeFrame.waitFor({ state: 'visible', timeout: 5000 }).then(() => true),
+  ]).catch(() => false);
+
+  if (isBlocked) {
+    test.skip(true, 'Bloqueado por desafío de seguridad de Cloudflare en CI');
   }
 }
