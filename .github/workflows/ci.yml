@@ -2,7 +2,7 @@ name: QA Automation CI
 
 on:
   push:
-    branches: [main]
+    branches: [main, experiment/toolshop-docker]
   pull_request:
     branches: [main]
 
@@ -40,12 +40,58 @@ jobs:
             --reporters cli,junit \
             --reporter-junit-export reports/newman-results.xml
 
+      - name: Start Toolshop Docker environment
+        timeout-minutes: 10
+        run: |
+          git clone --depth 1 https://github.com/testsmith-io/practice-software-testing.git /tmp/toolshop
+          cd /tmp/toolshop
+          export SPRINT=sprint5
+          export DISABLE_LOGGING=false
+          docker compose -f docker-compose.prod.yml up --pull missing -d
+
+      - name: Initialize Toolshop database
+        timeout-minutes: 5
+        run: |
+          cd /tmp/toolshop
+          export SPRINT=sprint5
+          export DISABLE_LOGGING=false
+          for i in {1..30}; do
+            if docker compose -f docker-compose.prod.yml exec -T laravel-api php artisan migrate:fresh --seed; then
+              exit 0
+            fi
+            sleep 5
+          done
+          exit 1
+
+      - name: Wait for Toolshop
+        timeout-minutes: 5
+        run: |
+          for i in {1..60}; do
+            if curl -fsS http://localhost:4200/ > /dev/null && \
+               curl -fsS http://localhost:8091/products > /dev/null; then
+              echo "Toolshop is ready"
+              exit 0
+            fi
+            sleep 5
+          done
+          echo "Toolshop failed to start"
+          exit 1
 
       - name: Run Playwright Tests
         env:
           TESTYARD_SANDBOX_ID: ${{ vars.TESTYARD_SANDBOX_ID }}
-          BASE_URL_UI: ${{ vars.BASE_URL_UI }}
+          BASE_URL_UI: http://localhost:4200
         run: npx playwright test
+
+      - name: Collect Docker logs
+        if: always()
+        run: |
+          if [ -d /tmp/toolshop ]; then
+            cd /tmp/toolshop
+            export SPRINT=sprint5
+            export DISABLE_LOGGING=false
+            docker compose -f docker-compose.prod.yml logs > "$GITHUB_WORKSPACE/reports/toolshop-docker.log"
+          fi
 
       - name: Upload test reports
         if: always()

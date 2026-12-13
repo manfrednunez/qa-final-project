@@ -1,7 +1,7 @@
 export class ToolshopHomePage {
   constructor(page) {
     this.page = page;
-    this.url = 'https://practicesoftwaretesting.com';
+    this.url = process.env.BASE_URL_UI || 'https://practicesoftwaretesting.com';
     this.productCards = page.locator('[data-test="product-name"]').locator('xpath=ancestor::a[1]');
     this.productTitles = page.locator('[data-test="product-name"]');
     this.searchInput = page.locator('[data-test="search-query"]');

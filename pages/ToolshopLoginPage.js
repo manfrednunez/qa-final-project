@@ -1,7 +1,8 @@
 export class ToolshopLoginPage {
   constructor(page) {
     this.page = page;
-    this.url = 'https://practicesoftwaretesting.com/auth/login';
+    const baseURL = process.env.BASE_URL_UI || 'https://practicesoftwaretesting.com';
+    this.url = new URL('/auth/login', baseURL).href;
     this.emailInput = page.locator('[data-test="email"]');
     this.passwordInput = page.locator('[data-test="password"]');
     this.loginButton = page.locator('[data-test="login-submit"]');
