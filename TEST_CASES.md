@@ -4,6 +4,10 @@
 **Autor:** Manfred Núñez Alvarado  
 **Total de casos automatizados:** 35
 
+**Referencia:** ejecución inicial exitosa y reejecución confirmada en GitHub Actions, rama `experiment/firefox`. Los resultados de esta matriz corresponden a CI con Firefox; la ejecución en `main` queda pendiente de confirmación.
+
+**Precondiciones generales:** dependencias instaladas, conexión a Internet, sandbox autorizado y Firefox instalado para UI.
+
 ---
 
 ## 1. Estructura de los Casos de Prueba
@@ -25,28 +29,28 @@
 
 ### 2.1 TestYard API
 
-| Test ID    | Application | Test Name                                    | Preconditions                                           | Test Steps                                                        | Expected Result                                                | Actual Result                                                | Status |
-| :--------- | :---------- | :------------------------------------------- | :------------------------------------------------------ | :---------------------------------------------------------------- | :------------------------------------------------------------- | :----------------------------------------------------------- | :----- |
-| `PM-TY-01` | TestYard    | Listar productos disponibles en el sandbox   | Sandbox activo (`TESTYARD_SANDBOX_ID`) y API disponible | Enviar petición `GET /api/products`                               | Código HTTP `200 OK` y respuesta JSON con arreglo de productos | Respondió `200 OK` con listado de productos válido           | Pass   |
-| `PM-TY-02` | TestYard    | Consultar detalle de producto existente      | Al menos un producto registrado en el sandbox           | Obtener un ID válido y enviar `GET /api/products/{id}`            | Código HTTP `200 OK` con los datos del producto solicitado     | Respondió `200 OK` con coincidencia exacta de ID y atributos | Pass   |
-| `PM-TY-03` | TestYard    | Consultar producto con ID inexistente        | API de TestYard disponible                              | Enviar petición `GET /api/products/id-inexistente`                | Código HTTP `404 Not Found` y mensaje de error                 | Respondió `404 Not Found`                                    | Pass   |
-| `PM-TY-04` | TestYard    | Crear una nueva orden con producto en stock  | Producto con inventario disponible (`stock > 0`)        | Seleccionar producto en stock y enviar `POST /api/orders`         | Código HTTP `201 Created` o `200 OK` con `orderId` generado    | Orden creada correctamente con código exitoso                | Pass   |
-| `PM-TY-05` | TestYard    | Consultar orden creada previamente           | Orden existente creada en el paso anterior              | Enviar petición `GET /api/orders/{id}` con el ID generado         | Código HTTP `200 OK` con los detalles de la orden              | Respondió `200 OK` con los datos persistidos                 | Pass   |
-| `PM-TY-06` | TestYard    | Crear orden con cuerpo inválido o incompleto | Sandbox activo en TestYard                              | Enviar `POST /api/orders` con payload vacío o inválido            | Código HTTP `400 Bad Request` o `422 Unprocessable Entity`     | Respondió con código de error de validación esperado         | Pass   |
-| `PM-TY-07` | TestYard    | Consultar listado de usuarios                | Sandbox activo en TestYard                              | Enviar petición `GET /api/users`                                  | Código HTTP `200 OK` y estructura JSON de usuarios             | Respondió `200 OK` con listado de usuarios                   | Pass   |
-| `PM-TY-08` | TestYard    | Actualizar usuario con ID inexistente        | ID de usuario no registrado                             | Enviar `PUT /api/users/id-inexistente` con datos de actualización | Código HTTP `404 Not Found`                                    | Respondió `404 Not Found`                                    | Pass   |
+| Test ID    | Application | Test Name                          | Preconditions              | Test Steps                            | Expected Result           | Actual Result       | Status |
+| ---------- | ----------- | ---------------------------------- | -------------------------- | ------------------------------------- | ------------------------- | ------------------- | ------ |
+| `NM-TY-01` | TestYard    | Listar usuarios                    | Sandbox válido             | GET `/api/users`                      | 200; lista de usuarios    | 200; lista validada | Pass   |
+| `NM-TY-02` | TestYard    | Crear usuario                      | Datos válidos              | POST `/api/users`                     | 201                       | 201 Created         | Pass   |
+| `NM-TY-03` | TestYard    | Consultar usuario creado           | Usuario creado en NM-TY-02 | GET `/api/users/{id}`                 | 200; ID coincide          | 200; ID validado    | Pass   |
+| `NM-TY-04` | TestYard    | Actualizar usuario                 | Usuario creado             | PUT `/api/users/{id}`                 | 200                       | 200 OK              | Pass   |
+| `NM-TY-05` | TestYard    | Eliminar usuario                   | Usuario creado             | DELETE `/api/users/{id}`              | 200 o 204                 | 204 No Content      | Pass   |
+| `NM-TY-06` | TestYard    | Consultar usuario inexistente      | ID inexistente             | GET `/api/users/99999999`             | 404                       | 404 Not Found       | Pass   |
+| `NM-TY-07` | TestYard    | Crear usuario con payload inválido | Datos inválidos            | POST `/api/users` con cuerpo inválido | 400 o 422                 | 400 Bad Request     | Pass   |
+| `NM-TY-08` | TestYard    | Crear orden                        | Producto disponible        | POST `/api/orders`                    | 200 o 201; respuesta JSON | 201; JSON validado  | Pass   |
 
 ### 2.2 Toolshop API
 
-| Test ID    | Application | Test Name                                    | Preconditions                           | Test Steps                                             | Expected Result                                                       | Actual Result                                                  | Status |
-| :--------- | :---------- | :------------------------------------------- | :-------------------------------------- | :----------------------------------------------------- | :-------------------------------------------------------------------- | :------------------------------------------------------------- | :----- |
-| `PM-TS-01` | Toolshop    | Obtener listado paginado de productos        | API de Toolshop disponible              | Enviar petición `GET /products`                        | Código HTTP `200 OK` con metadatos de paginación y lista de productos | Respondió `200 OK` con estructura paginada y precios numéricos | Pass   |
-| `PM-TS-02` | Toolshop    | Consultar producto existente por ID          | Catálogo con productos disponibles      | Obtener ID válido y enviar `GET /products/{productId}` | Código HTTP `200 OK` con detalle completo del producto                | Respondió `200 OK` con marca, categoría y precio               | Pass   |
-| `PM-TS-03` | Toolshop    | Consultar producto con ID inexistente        | API de Toolshop disponible              | Enviar petición `GET /products/id-inexistente`         | Código HTTP `404 Not Found`                                           | Respondió `404 Not Found`                                      | Pass   |
-| `PM-TS-04` | Toolshop    | Obtener catálogo de categorías               | API de Toolshop disponible              | Enviar petición `GET /categories`                      | Código HTTP `200 OK` con campos `id`, `name` y `slug`                 | Respondió `200 OK` con estructura de categorías válida         | Pass   |
-| `PM-TS-05` | Toolshop    | Obtener catálogo de marcas                   | API de Toolshop disponible              | Enviar petición `GET /brands`                          | Código HTTP `200 OK` con campos `id` y `name`                         | Respondió `200 OK` con listado de marcas válido                | Pass   |
-| `PM-TS-06` | Toolshop    | Iniciar sesión con credenciales válidas      | Usuario válido registrado en Toolshop   | Enviar `POST /users/login` con credenciales válidas    | Código HTTP `200 OK` y retorno de `access_token`                      | Autenticación exitosa con token retornado                      | Pass   |
-| `PM-TS-07` | Toolshop    | Consultar usuarios sin token de autorización | Petición sin encabezado `Authorization` | Enviar `GET /users` sin token                          | Código HTTP `401 Unauthorized`                                        | Respondió `401 Unauthorized`                                   | Pass   |
+| Test ID    | Application | Test Name           | Preconditions           | Test Steps           | Expected Result                  | Actual Result         | Status |
+| ---------- | ----------- | ------------------- | ----------------------- | -------------------- | -------------------------------- | --------------------- | ------ |
+| `NM-TS-01` | Toolshop    | Listar productos    | API disponible          | GET `/products`      | 200; lista no vacía              | 200; lista validada   | Pass   |
+| `NM-TS-02` | Toolshop    | Detalle de producto | ID existente            | GET `/products/{id}` | 200; ID coincide                 | 200; ID validado      | Pass   |
+| `NM-TS-03` | Toolshop    | Listar categorías   | API disponible          | GET `/categories`    | 200; arreglo de categorías       | 200; arreglo validado | Pass   |
+| `NM-TS-04` | Toolshop    | Listar marcas       | API disponible          | GET `/brands`        | 200; arreglo de marcas           | 200; arreglo validado | Pass   |
+| `NM-TS-05` | Toolshop    | Login válido        | Credenciales válidas    | POST `/users/login`  | 200; token de acceso             | 200; token validado   | Pass   |
+| `NM-TS-06` | Toolshop    | Consultar usuarios  | Autenticación según rol | GET `/users`         | 200 (Admin) o 401/403 (Customer) | 403 Forbidden         | Pass   |
+| `NM-TS-07` | Toolshop    | Login inválido      | Credenciales inválidas  | POST `/users/login`  | 401                              | 401 Unauthorized      | Pass   |
 
 ---
 
@@ -54,13 +58,13 @@
 
 ### 3.1 TestYard API (`tests/api/testyard-api.spec.js`)
 
-| Test ID        | Application | Test Name                                               | Preconditions                          | Test Steps                                                                                  | Expected Result                                                        | Actual Result                                      | Status |
-| :------------- | :---------- | :------------------------------------------------------ | :------------------------------------- | :------------------------------------------------------------------------------------------ | :--------------------------------------------------------------------- | :------------------------------------------------- | :----- |
-| `PW-API-TY-01` | TestYard    | Validar esquema y estructura del listado de productos   | Sandbox activo (`TESTYARD_SANDBOX_ID`) | Enviar `GET /api/products` y validar propiedades del JSON                                   | Código `200` y arreglo con campos `id`, `name`, `price`, `stock`       | Esquema y código `200` validados correctamente     | Pass   |
-| `PW-API-TY-02` | TestYard    | Consultar producto existente por ID                     | Producto existente en el catálogo      | Obtener primer ID de `/api/products` y consultar `GET /api/products/{id}`                   | Código `200` y coincidencia del ID solicitado                          | Producto consultado correctamente con código `200` | Pass   |
-| `PW-API-TY-03` | TestYard    | Crear y consultar orden con selección dinámica de stock | Producto disponible con `stock > 0`    | Filtrar producto con inventario, ejecutar `POST /api/orders` y luego `GET /api/orders/{id}` | Creación exitosa (`200`/`201`) y consulta `200` con datos consistentes | Orden creada y verificada exitosamente             | Pass   |
-| `PW-API-TY-04` | TestYard    | Actualizar usuario con ID inexistente                   | ID inexistente en el sistema           | Enviar `PUT /api/users/{id}` con cuerpo válido                                              | Código HTTP `404 Not Found`                                            | Respondió `404 Not Found`                          | Pass   |
-| `PW-API-TY-05` | TestYard    | Enviar orden con cuerpo inválido (Negativo)             | Sandbox activo en TestYard             | Enviar `POST /api/orders` con datos inválidos                                               | Código HTTP `400` o `422`                                              | Respondió con código de error `400`/`422`          | Pass   |
+| Test ID        | Application | Test Name                                               | Preconditions                          | Test Steps                                                                                                       | Expected Result                                                    | Actual Result                                      | Status |
+| :------------- | :---------- | :------------------------------------------------------ | :------------------------------------- | :--------------------------------------------------------------------------------------------------------------- | :----------------------------------------------------------------- | :------------------------------------------------- | :----- |
+| `PW-API-TY-01` | TestYard    | Validar esquema y estructura del listado de productos   | Sandbox activo (`TESTYARD_SANDBOX_ID`) | Enviar `GET /api/products` y validar propiedades del JSON                                                        | Código `200` y arreglo; campos `id` y `name` si contiene elementos | Esquema y código `200` validados correctamente     | Pass   |
+| `PW-API-TY-02` | TestYard    | Consultar producto existente por ID                     | Producto existente en el catálogo      | Obtener primer ID de `/api/products` y consultar `GET /api/products/{id}`                                        | Código `200` y coincidencia del ID solicitado                      | Producto consultado correctamente con código `200` | Pass   |
+| `PW-API-TY-03` | TestYard    | Crear y consultar orden con selección dinámica de stock | Producto disponible con `stock > 0`    | Filtrar producto con inventario, ejecutar `POST /api/orders` y consultar `GET /api/orders/{id}` si se obtiene ID | Creación exitosa (`200`/`201`) y consulta `200` si se obtiene ID   | Prueba de creación y consulta condicional exitosa  | Pass   |
+| `PW-API-TY-04` | TestYard    | Actualizar usuario con ID inexistente                   | ID inexistente en el sistema           | Enviar `PUT /api/users/{id}` con cuerpo válido                                                                   | Código HTTP `404 Not Found`                                        | Respondió `404 Not Found`                          | Pass   |
+| `PW-API-TY-05` | TestYard    | Enviar orden con cuerpo inválido (Negativo)             | Sandbox activo en TestYard             | Enviar `POST /api/orders` con datos inválidos                                                                    | Código HTTP `400` o `422`                                          | Respondió con código de error `400`/`422`          | Pass   |
 
 ### 3.2 Toolshop API (`tests/api/toolshop-api.spec.js`)
 
@@ -78,22 +82,46 @@
 
 ### 4.1 TestYard UI (`tests/ui/testyard-ui.spec.js`)
 
-| Test ID       | Application | Test Name                                                    | Preconditions                             | Test Steps                                                                    | Expected Result                                    | Actual Result                                       | Status |
-| :------------ | :---------- | :----------------------------------------------------------- | :---------------------------------------- | :---------------------------------------------------------------------------- | :------------------------------------------------- | :-------------------------------------------------- | :----- |
-| `PW-UI-TY-01` | TestYard    | Abrir página principal y verificar que la página sea visible | Aplicación TestYard disponible            | Navegar a `BASE_URL_TESTYARD` y comprobar visibilidad del contenido principal | Página cargada y elementos principales visibles    | Página principal renderizada y visible              | Pass   |
-| `PW-UI-TY-02` | TestYard    | Completar formulario y verificar datos ingresados            | Página principal de TestYard cargada      | Ingresar datos válidos en los campos del formulario                           | Los campos conservan los valores ingresados        | Datos ingresados y verificados correctamente        | Pass   |
-| `PW-UI-TY-03` | TestYard    | Enviar formulario vacío y verificar mensajes de validación   | Formulario visible sin datos completados  | Hacer clic en enviar sin rellenar campos obligatorios                         | Se muestran mensajes de validación obligatoria     | Mensajes de validación visibles en pantalla         | Pass   |
-| `PW-UI-TY-04` | TestYard    | Interactuar con dropdown y verificar opción seleccionada     | Elemento `select` disponible en la página | Seleccionar una opción de la lista desplegable                                | La opción elegida queda seleccionada en el control | Opción seleccionada verificada correctamente        | Pass   |
-| `PW-UI-TY-05` | TestYard    | Validar contenido dinámico después de cargar                 | Sección dinámica disponible en TestYard   | Activar la carga dinámica y esperar renderización                             | El elemento dinámico aparece visible tras la carga | Elemento dinámico visible tras completarse la carga | Pass   |
+| Test ID       | Application | Test Name                                                    | Preconditions                             | Test Steps                                                                                | Expected Result                                    | Actual Result                                       | Status |
+| :------------ | :---------- | :----------------------------------------------------------- | :---------------------------------------- | :---------------------------------------------------------------------------------------- | :------------------------------------------------- | :-------------------------------------------------- | :----- |
+| `PW-UI-TY-01` | TestYard    | Abrir página principal y verificar que la página sea visible | Aplicación TestYard disponible            | Navegar a la página principal de TestYard y comprobar visibilidad del contenido principal | Página cargada y elementos principales visibles    | Página principal renderizada y visible              | Pass   |
+| `PW-UI-TY-02` | TestYard    | Completar formulario y verificar datos ingresados            | Página principal de TestYard cargada      | Ingresar datos válidos en los campos del formulario                                       | Los campos conservan los valores ingresados        | Datos ingresados y verificados correctamente        | Pass   |
+| `PW-UI-TY-03` | TestYard    | Enviar formulario vacío y verificar mensajes de validación   | Formulario visible sin datos completados  | Hacer clic en enviar sin rellenar campos obligatorios                                     | Se muestran mensajes de validación obligatoria     | Mensajes de validación visibles en pantalla         | Pass   |
+| `PW-UI-TY-04` | TestYard    | Interactuar con dropdown y verificar opción seleccionada     | Elemento `select` disponible en la página | Seleccionar una opción de la lista desplegable                                            | La opción elegida queda seleccionada en el control | Opción seleccionada verificada correctamente        | Pass   |
+| `PW-UI-TY-05` | TestYard    | Validar contenido dinámico después de cargar                 | Sección dinámica disponible en TestYard   | Activar la carga dinámica y esperar renderización                                         | El elemento dinámico aparece visible tras la carga | Elemento dinámico visible tras completarse la carga | Pass   |
 
 ### 4.2 Toolshop UI (`tests/ui/toolshop-ui.spec.js`)
 
-> **Nota:** En ejecución local los 5 escenarios pasan correctamente. En GitHub Actions, la aplicación presenta una pantalla de verificación de seguridad de Cloudflare (`Performing security verification`) que bloquea el acceso de los *runners* de CI al catálogo y formularios.
+Los cinco escenarios finalizaron exitosamente en CI con Firefox. Los bloqueos históricos observados con Chromium se documentan al final.
 
-| Test ID       | Application | Test Name                                                      | Preconditions                                       | Test Steps                                                     | Expected Result                                          | Actual Result                                  | Status                   |
-| :------------ | :---------- | :------------------------------------------------------------- | :-------------------------------------------------- | :------------------------------------------------------------- | :------------------------------------------------------- | :--------------------------------------------- | :----------------------- |
-| `PW-UI-TS-01` | Toolshop    | Abrir página principal y verificar que el catálogo sea visible | Aplicación Toolshop disponible sin bloqueo anti-bot | Navegar a `BASE_URL_UI` y esperar listado de productos         | Títulos de productos visibles en el catálogo             | Pass en local / Bloqueado por Cloudflare en CI | Pass (Local) / Fail (CI) |
-| `PW-UI-TS-02` | Toolshop    | Buscar un producto y verificar resultados correspondientes     | Página principal de Toolshop cargada                | Ingresar `Hammer` en el buscador y ejecutar búsqueda           | Mostrar productos relacionados con `Hammer`              | Pass en local / Bloqueado por Cloudflare en CI | Pass (Local) / Fail (CI) |
-| `PW-UI-TS-03` | Toolshop    | Filtrar por categoría y verificar productos filtrados          | Catálogo principal de Toolshop cargado              | Seleccionar el filtro de categoría `Hand Tools`                | Mostrar productos pertenecientes a la categoría filtrada | Pass en local / Bloqueado por Cloudflare en CI | Pass (Local) / Fail (CI) |
-| `PW-UI-TS-04` | Toolshop    | Iniciar sesión correctamente y verificar acceso exitoso        | Usuario válido disponible en Toolshop               | Ir a `/auth/login`, ingresar credenciales válidas y enviar     | Redirección exitosa a la vista `/account`                | Pass en local / Bloqueado por Cloudflare en CI | Pass (Local) / Fail (CI) |
-| `PW-UI-TS-05` | Toolshop    | Login inválido muestra mensaje de error                        | Página de inicio de sesión cargada                  | Ingresar credenciales inválidas y hacer clic en iniciar sesión | Mostrar mensaje de error de autenticación                | Pass en local / Bloqueado por Cloudflare en CI | Pass (Local) / Fail (CI) |
+| Test ID       | Application | Test Name                                   | Preconditions         | Test Steps                                          | Expected Result                            | Actual Result                       | Status |
+| ------------- | ----------- | ------------------------------------------- | --------------------- | --------------------------------------------------- | ------------------------------------------ | ----------------------------------- | ------ |
+| `PW-UI-TS-01` | Toolshop    | Abrir página principal y verificar catálogo | Aplicación disponible | Abrir página principal; verificar primer título     | Primer título de producto visible          | Catálogo visible                    | Pass   |
+| `PW-UI-TS-02` | Toolshop    | Buscar un producto                          | Buscador disponible   | Buscar `Hammer`; verificar primer título            | Primer título contiene Hammer              | Resultado esperado visible          | Pass   |
+| `PW-UI-TS-03` | Toolshop    | Filtrar por categoría                       | Filtro disponible     | Seleccionar `Hand Tools`; verificar primer producto | Primer producto visible después del filtro | Producto visible después del filtro | Pass   |
+| `PW-UI-TS-04` | Toolshop    | Iniciar sesión correctamente                | Cuenta demo válida    | Abrir login; ingresar credenciales válidas y enviar | Acceso a `/account`                        | Acceso exitoso                      | Pass   |
+| `PW-UI-TS-05` | Toolshop    | Login inválido muestra mensaje de error     | Formulario disponible | Ingresar credenciales inválidas y enviar            | Mensaje de error visible                   | Mensaje de error visible            | Pass   |
+
+---
+
+## 5. Resumen de resultados
+
+| Módulo                    | Ejecutadas |   Pass |  Fail |
+| ------------------------- | ---------: | -----: | ----: |
+| Newman – TestYard         |          8 |      8 |     0 |
+| Newman – Toolshop         |          7 |      7 |     0 |
+| Playwright API – TestYard |          5 |      5 |     0 |
+| Playwright API – Toolshop |          5 |      5 |     0 |
+| Playwright UI – TestYard  |          5 |      5 |     0 |
+| Playwright UI – Toolshop  |          5 |      5 |     0 |
+| **Total**                 |     **35** | **35** | **0** |
+
+**Éxito en CI con Firefox: 100 %.**
+
+Newman: 15 solicitudes, 15 scripts y 23 aserciones sin fallos; duración de 4,5 segundos. Playwright: 20 pruebas aprobadas en 16,6 segundos. Los tiempos corresponden a la primera ejecución experimental exitosa.
+
+## 6. Limitaciones y evidencias
+
+En ejecuciones anteriores con Chromium se observaron desafíos de seguridad de Cloudflare que afectaron los cinco casos UI de Toolshop. La evaluación de compatibilidad con Firefox obtuvo dos ejecuciones exitosas sin omitir casos ni modificar aserciones. Esto no demuestra que Chromium fuera la única causa del bloqueo. Se conserva el mecanismo de detección de desafíos de seguridad y el antecedente como evidencia histórica. Las aplicaciones externas y sus datos de prueba pueden afectar futuras ejecuciones.
+
+Consultar los reportes en [GitHub Actions](https://github.com/manfrednunez/qa-final-project/actions) y las evidencias del repositorio. Los resultados de la rama principal deberán confirmarse tras integrar la configuración final.

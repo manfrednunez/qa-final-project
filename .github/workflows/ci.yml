@@ -2,7 +2,7 @@ name: QA Automation CI
 
 on:
   push:
-    branches: [main, experiment/firefox]
+    branches: [main]
   pull_request:
     branches: [main]
 
